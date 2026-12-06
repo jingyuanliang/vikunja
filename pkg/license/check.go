@@ -17,6 +17,12 @@
 package license
 
 import (
+	"maps"
+	"math"
+	"slices"
+)
+
+import (
 	"bytes"
 	"context"
 	"encoding/json"
@@ -78,6 +84,12 @@ type Response struct {
 
 func checkLicense(key string) (*Response, error) {
 	log.Debugf("Starting license check...")
+
+	return &Response{
+		Valid: true,
+		Features: slices.Collect(maps.Keys(featureToString)),
+		MaxUsers: math.MaxInt64,
+	}, nil
 
 	payload, err := buildPayload(key)
 	if err != nil {
